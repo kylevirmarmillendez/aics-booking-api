@@ -22,6 +22,7 @@ const appointmentSchema = new mongoose.Schema(
     firstName: { type: String, trim: true, default: '' },
     middleName: { type: String, trim: true, default: '' },
     lastName: { type: String, trim: true, default: '' },
+    suffix: { type: String, trim: true, default: '' },
     birthdate: { type: String, trim: true, default: '' },
     officeSlug: { type: String, trim: true, lowercase: true, default: '' },
     officeName: { type: String, trim: true, default: '' },
