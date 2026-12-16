@@ -61,11 +61,9 @@ services:
       NODE_ENV: production
       HOSTNAME: 0.0.0.0
       PORT: 3000
-      HTTPS_PORT: 3443
       BACKEND_API_URL: http://app:8000
     ports:
       - "${BOOKING_PORT:-3003}:3000"
-      - "${BOOKING_HTTPS_PORT:-3443}:3443"
     depends_on:
       app:
         condition: service_healthy
