@@ -104,6 +104,7 @@ function publicAppointment(appointment) {
     firstName: appointment.firstName || '',
     middleName: appointment.middleName || '',
     lastName: appointment.lastName || '',
+    suffix: appointment.suffix || '',
     birthdate: appointment.birthdate || '',
     officeSlug: appointment.officeSlug || '',
     officeName: appointment.officeName || '',
@@ -267,8 +268,8 @@ export async function getAvailableBookingSlots(req, res, next) {
 }
 
 export async function createPublicBooking(req, res, next) {
-  const { typeOfAssistance, officeSlug, firstName, middleName, lastName, birthdate, cellNumber, email, appointmentDate, timeSlot } = req.body;
-  const fullName = [firstName, middleName, lastName].filter(Boolean).join(' ');
+  const { typeOfAssistance, officeSlug, firstName, middleName, lastName, suffix, cellNumber, email, appointmentDate, timeSlot } = req.body;
+  const fullName = [firstName, middleName, lastName, suffix].filter(Boolean).join(' ');
   let assistanceType;
   let office;
   try {
@@ -334,7 +335,7 @@ export async function createPublicBooking(req, res, next) {
       firstName,
       middleName: middleName || '',
       lastName,
-      birthdate,
+      suffix: suffix || '',
       officeSlug: office.slug,
       officeName: office.name,
       cellNumber,

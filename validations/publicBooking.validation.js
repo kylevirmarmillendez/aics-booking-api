@@ -6,14 +6,7 @@ export const createPublicBookingSchema = Joi.object({
   firstName: Joi.string().trim().min(1).max(80).required(),
   middleName: Joi.string().trim().max(80).allow('').default(''),
   lastName: Joi.string().trim().min(1).max(80).required(),
-  birthdate: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).custom((value, helpers) => {
-    const date = new Date(`${value}T00:00:00.000Z`);
-    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
-    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value || value > today) {
-      return helpers.error('any.invalid');
-    }
-    return value;
-  }, 'valid past birthdate').required(),
+  suffix: Joi.string().trim().max(40).allow('').default(''),
   cellNumber: Joi.string().trim().pattern(/^09\d{9}$/).required(),
   email: Joi.string().trim().lowercase().email().max(254).allow(''),
   appointmentDate: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).required(),
